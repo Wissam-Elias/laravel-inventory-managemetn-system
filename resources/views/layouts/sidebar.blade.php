@@ -24,6 +24,12 @@
             <span class="nav-text ml-3">Reports</span>
             <span class="tooltip-text">Reports</span>
         </a>
+        <a href="/purchases" class="nav-item flex items-center px-4 py-3 text-gray-700 hover:text-indigo-600 tooltip {{ Request::is('purchases*') ? 'active' : '' }}">
+            <i class="fas fa-shopping-basket text-lg"></i>
+            <span class="nav-text ml-3">Purchases</span>
+            <span class="tooltip-text">Purchases</span>
+        </a>
+        
         <a href="/settings" class="nav-item flex items-center px-4 py-3 text-gray-700 hover:text-indigo-600 tooltip {{ Request::is('settings*') ? 'active' : '' }}">
             <i class="fas fa-cog text-lg"></i>
             <span class="nav-text ml-3">Settings</span>

@@ -2,6 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SaleController;
+use App\Http\Controllers\PurchaseController;
 
 // Authentication Routes
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -12,14 +15,18 @@ Route::post('/register', [AuthController::class, 'register']);
 
 // Protected Routes
 Route::middleware('auth')->group(function () {
-    Route::get('/products', function () {
-        return view('products.index');
-    })->name('products.index');
+    // Product Routes
+    Route::resource('products', ProductController::class);
+    Route::get('products/bulk/create', [ProductController::class, 'bulkCreate'])->name('products.bulk-create');
+    Route::post('products/bulk/store', [ProductController::class, 'bulkStore'])->name('products.bulk-store');
     
-    Route::get('/sales', function () {
-        return view('sales.index');
-    })->name('sales.index');
+    // Sales Routes
+    Route::resource('sales', SaleController::class)->only(['index', 'store', 'edit', 'update', 'destroy']);
     
+    // Purchases Routes
+    Route::resource('purchases', PurchaseController::class);
+    
+    // Other routes
     Route::get('/reports', function () {
         return view('reports.index');
     })->name('reports.index');
@@ -29,6 +36,7 @@ Route::middleware('auth')->group(function () {
     })->name('settings.index');
 });
 
+// Redirect root to products page if authenticated, otherwise to login
 Route::get('/', function () {
     return auth()->check() ? redirect('/products') : redirect('/login');
 });
